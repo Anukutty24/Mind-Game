@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title> Mind Memory Game</title>
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+background:linear-gradient(to right,#89f7fe,#66a6ff);
+}
+
+h1{
+color:#333;
+}
+
+button{
+padding:10px 15px;
+margin:5px;
+border:none;
+border-radius:5px;
+background:#e21192;
+color:white;
+cursor:pointer;
+}
+
+#game{
+margin:auto;
+margin-top:30px;
+display:grid;
+gap:10px;
+width:320px;
+}
+
+.box{
+background:white;
+height:60px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:20px;
+border-radius:10px;
+cursor:pointer;
+box-shadow:0px 0px 5px gray;
+}
+
+.box:hover{
+background:#ffd6e0;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🧠 Mind Memory Game</h1>
+
+<p>Select Difficulty</p>
+
+<button onclick="startGame(3)">Easy</button>
+<button onclick="startGame(4)">Medium</button>
+<button onclick="startGame(5)">Hard</button>
+
+<h2 id="status">Choose Level to Start</h2>
+
+<div id="game"></div>
+
+<script>
+
+let current = 1;
+
+function startGame(size){
+
+let total = size*size;
+let numbers = [];
+
+for(let i=1;i<=total;i++){
+numbers.push(i);
+}
+
+numbers.sort(()=>Math.random()-0.5);
+
+let game = document.getElementById("game");
+game.innerHTML="";
+game.style.gridTemplateColumns = "repeat("+size+", 1fr)";
+
+current = 1;
+
+numbers.forEach(num=>{
+
+let div = document.createElement("div");
+div.className="box";
+div.innerText=num;
+
+div.onclick=function(){
+
+if(num === current){
+div.style.background="lightgreen";
+current++;
+
+if(current===total+1){
+document.getElementById("status").innerText="🎉 You Win!";
+}
+}
+else{
+document.getElementById("status").innerText="❌ Game Over!";
+}
+};
+
+game.appendChild(div);
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
